@@ -61,12 +61,10 @@ Regel 6 habe ich genau auf das Wort "mehrere" zugeschnitten.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
-
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Der Guard `[Stornieren 2 std. vor Beginn]` gibt "nur bis zwei Stunden vor Beginn" nicht richtig wieder | berechtigt | Er nennt einen Zeitpunkt statt des Zeitraums "bis" zur Grenze, wie ihn Beschreibung 4 verlangt. |
+| Der Klammerinhalt ist keine boolesche Bedingung | berechtigt | Er wiederholt das Ereignis und kann nicht wahr oder falsch sein, ein Guard muss sich aber auswerten lassen. |
 
 ## Ein System, vier Sichten
 
