@@ -1,0 +1,35 @@
+@startuml
+' Aktivitätsdiagramm des Terminplaners nach Beschreibung 2 (ue06/fall.md)
+skinparam backgroundColor white
+skinparam shadowing false
+
+|Studentin|
+start
+:Sprechstunde auswählen;
+if (Angemeldet?) then (nein)
+  :Mit Hochschulkonto anmelden;
+else (ja)
+endif
+
+|Terminplaner|
+repeat
+  :Freie Zeitfenster der\nSprechstunde anzeigen;
+  |Studentin|
+  :Zeitfenster auswählen und\nAnliegen eintragen;
+  |Terminplaner|
+  :Prüfen, ob das Zeitfenster\nnoch frei ist;
+repeat while (Zeitfenster noch frei?) is (nein) not (ja)
+
+:Buchung eintragen;
+
+fork
+  :Bestätigung mit iCal-Datei\nan die Studentin schicken;
+fork again
+  :Lehrperson benachrichtigen;
+fork again
+  :Zeitfenster als gebucht\nvermerken;
+end fork
+
+stop
+
+@enduml

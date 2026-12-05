@@ -21,10 +21,7 @@ end note".
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
-
-- …
+Der Agent hat es genau so gemacht wie ich.
 
 **Die Änderung um die Warteliste:** …
 
