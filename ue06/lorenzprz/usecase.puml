@@ -1,0 +1,57 @@
+@startuml
+' Use-Case-Diagramm des Terminplaners nach Beschreibung 1 (ue06/fall.md)
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst\ndes Rechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as UCAnlegen
+  usecase "Zeitfenster buchen\n--\nErweiterungspunkt: ausgebucht" as UCBuchen
+  usecase "Buchung stornieren" as UCStornieren
+  usecase "Auf Warteliste setzen" as UCWarteliste
+  usecase "Sprechstunde absagen" as UCAbsagen
+  usecase "Buchung als iCal-Datei\nherunterladen" as UCIcal
+  usecase "Anmelden" as UCAnmelden
+  usecase "Benachrichtigt alle, die ein Zeitfenster gebucht haben." as UCBenachStud
+  usecase "Benachrichtigt die Lehrperson." as UCBenachLehr
+}
+
+' Anlegen: Lehrende für sich, Sekretariate für die betreuten Lehrenden
+Lehrende --> UCAnlegen
+Sekretariat --> UCAnlegen
+
+Studierende --> UCBuchen
+Studierende --> UCStornieren
+Studierende --> UCIcal
+Lehrende --> UCAbsagen
+
+' Anmeldung ist Voraussetzung für Buchen, Stornieren, Anlegen und Absagen
+UCAnlegen ..> UCAnmelden : <<include>>
+UCBuchen ..> UCAnmelden : <<include>>
+UCStornieren ..> UCAnmelden : <<include>>
+UCAbsagen ..> UCAnmelden : <<include>>
+UCAbsagen ..> UCBenachStud : <<includ>>
+UCStornieren ..> UCBenachLehr : <<includ>>
+
+' Nur bei ausgebuchter Sprechstunde: Warteliste statt Buchung
+UCWarteliste ..> UCBuchen : <<extend>>
+note on link
+  Bedingung: Sprechstunde ausgebucht
+  (Erweiterungspunkt: ausgebucht)
+end note
+
+' Der Anmeldedienst prüft, ob die Anmeldung gilt
+Anmeldedienst --> UCAnmelden
+
+note bottom of UCAnlegen
+  Datum, Beginn, Ende und Ort;
+  der Terminplaner teilt die
+  Sprechstunde in 15-Minuten-
+  Zeitfenster.
+end note
+
+@enduml
