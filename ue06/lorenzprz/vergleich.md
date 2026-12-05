@@ -68,21 +68,25 @@ Regel 6 habe ich genau auf das Wort "mehrere" zugeschnitten.
 
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
-
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
-
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+| Zeitfenster | im Use-Case „Zeitfenster buchen“ | nur in Aktionsnamen: „Freie Zeitfenster anzeigen“, „Zeitfenster auswählen …“, „Prüfen, ob das Zeitfenster noch frei ist“, „Zeitfenster als gebucht vermerken“ | Klasse `Zeitfenster` | Oberzustand „Zeitfenster angeboten“ |
+| Sprechstunde | nur im Namen der Use-Cases „Sprechstunde anlegen“ und „Sprechstunde absagen“ | Aktion „Sprechstunde auswählen“ | Klasse `Sprechstunde` | Ereignis „Sprechstunde absagen“ am Übergang |
+| Lehrperson | Akteur „Lehrende“; Use-Case „Benachrichtigt die Lehrperson.“ | Aktion „Lehrperson benachrichtigen“ (keine Bahn) | Klasse `Lehrperson`, Unterklasse von `Person` | — |
+| Studierende | Akteur „Studierende“ | Bahn „Studentin“ | Klasse `Studierende`, Unterklasse von `Person` | — |
+| Buchung | Use-Cases „Zeitfenster buchen“, „Buchung stornieren“, „Buchung als iCal-Datei herunterladen“ | Aktion „Buchung eintragen“ | Klasse `Buchung` | Zustand `gebucht`; Ereignisse „buchen“ und „stornieren“ |
+| Anmeldung | Use-Case „Anmelden“; Akteur „Anmeldedienst des Rechenzentrums“ | Aktion „Mit Hochschulkonto anmelden“ in der Bahn 
 
 ### Wo passt es nicht zusammen?
 
-- …
+- **Namen:** Die Lehrperson heißt im Use-Case-Diagramm „Lehrende“, sonst „Lehrperson“. Die Studierenden heißen im Aktivitätsdiagramm „Student“, sonst „Studierende“.
+- **Warteliste:** Der Use-Case „Auf Warteliste setzen“ hat sonst nirgends eine Entsprechung. Im Aktivitätsdiagramm fehlt der Fall „ausgebucht“, im Klassendiagramm gibt es keine Warteliste, im Zustandsdiagramm keinen Zustand dafür. Die Daten der Warteliste hätten keinen Ort.
+- **Stornieren:** Die Frist von zwei Stunden steht nur im Zustandsdiagramm. Im Use-Case „Buchung stornieren“ und im Klassendiagramm kommt sie nicht vor.
+- **Anmeldedienst:** Er ist im Use-Case-Diagramm ein Akteur, im Aktivitätsdiagramm fehlt er. Dort meldet sich die Studentin nur an.
+- **Absagen:** Im Zustandsdiagramm wirkt die Absage der Sprechstunde auf jedes Zeitfenster. Die Klasse `Sprechstunde` hat keinen Zustand „abgesagt“.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 17 in 5 Dateien (Use-Case 3, Aktivität 6, Klassen 3, klassen-regeln 3, Zustand 2). Mit Beschreibung 1 bis 4 in `fall.md` kommen 18 Stellen in 1 Datei dazu, zusammen 35 Stellen in 6 Dateien.
