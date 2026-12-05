@@ -23,10 +23,9 @@ end note".
 
 Der Agent hat es genau so gemacht wie ich.
 
-**Die Änderung um die Warteliste:** …
+**Die Änderung um die Warteliste:** 
 
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+Der Agent hat die Änderungsforderung korrekt umgesetzt und der Weg über die Warteliste endet in einem Endknoten
 
 ## Aufgabe 3 — Klassendiagramm
 
